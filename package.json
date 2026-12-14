@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-maxaeo",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "n8n node for MaxAEO: ask ChatGPT, Perplexity, Gemini, Claude, Grok, Copilot and Google AI Mode through their real web apps and get the answer, cited pages and the searches the AI ran. Check whether your brand is mentioned.",
   "license": "MIT",
   "homepage": "https://maxaeo.ai/ai-visibility-api/?utm_source=n8n&utm_medium=integration",
@@ -23,7 +23,7 @@
   ],
   "author": {
     "name": "MaxAEO",
-    "email": "support@maxaeo.ai"
+    "email": "nancy@maxaeo.ai"
   },
   "repository": {
     "type": "git",

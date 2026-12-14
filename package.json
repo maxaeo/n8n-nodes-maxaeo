@@ -1,69 +1,72 @@
 {
-	"name": "n8n-nodes-maxaeo",
-	"version": "0.1.0",
-	"description": "n8n node for MaxAEO: ask ChatGPT, Perplexity, Gemini, Claude, Grok, Copilot and Google AI Mode through their real web apps and get the answer, cited pages and the searches the AI ran. Check whether your brand is mentioned.",
-	"license": "MIT",
-	"homepage": "https://maxaeo.ai/ai-visibility-api/?utm_source=n8n&utm_medium=integration",
-	"keywords": [
-		"n8n-community-node-package",
-		"n8n",
-		"maxaeo",
-		"ai visibility",
-		"geo",
-		"aeo",
-		"generative engine optimization",
-		"llm monitoring",
-		"brand monitoring",
-		"chatgpt",
-		"perplexity",
-		"gemini",
-		"google ai mode",
-		"ai overviews",
-		"seo"
-	],
-	"author": {
-		"name": "MaxAEO",
-		"email": "support@maxaeo.ai"
-	},
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/maxaeo/n8n-nodes-maxaeo.git"
-	},
-	"bugs": {
-		"url": "https://github.com/maxaeo/n8n-nodes-maxaeo/issues"
-	},
-	"scripts": {
-		"build": "n8n-node build",
-		"build:watch": "tsc --watch",
-		"dev": "n8n-node dev",
-		"lint": "n8n-node lint",
-		"lint:fix": "n8n-node lint --fix",
-		"test": "n8n-node build && node --test test/*.test.js",
-		"release": "n8n-node release",
-		"prepublishOnly": "n8n-node prerelease"
-	},
-	"files": [
-		"dist",
-		"!dist/tsconfig.tsbuildinfo"
-	],
-	"n8n": {
-		"n8nNodesApiVersion": 1,
-		"strict": true,
-		"credentials": [
-			"dist/credentials/MaxAeoApi.credentials.js"
-		],
-		"nodes": [
-			"dist/nodes/MaxAeo/MaxAeo.node.js"
-		]
-	},
-	"devDependencies": {
-		"@n8n/node-cli": "^1.5.5",
-		"eslint": "9.39.4",
-		"prettier": "3.8.3",
-		"release-it": "21.2.0",
-		"typescript": "5.9.3"
-	},
-	"peerDependencies": {
-		"n8n-workflow": "*"
-	}
+  "name": "n8n-nodes-maxaeo",
+  "version": "0.1.0",
+  "description": "n8n node for MaxAEO: ask ChatGPT, Perplexity, Gemini, Claude, Grok, Copilot and Google AI Mode through their real web apps and get the answer, cited pages and the searches the AI ran. Check whether your brand is mentioned.",
+  "license": "MIT",
+  "homepage": "https://maxaeo.ai/ai-visibility-api/?utm_source=n8n&utm_medium=integration",
+  "keywords": [
+    "n8n-community-node-package",
+    "n8n",
+    "maxaeo",
+    "ai visibility",
+    "geo",
+    "aeo",
+    "generative engine optimization",
+    "llm monitoring",
+    "brand monitoring",
+    "chatgpt",
+    "perplexity",
+    "gemini",
+    "google ai mode",
+    "ai overviews",
+    "seo"
+  ],
+  "author": {
+    "name": "MaxAEO",
+    "email": "support@maxaeo.ai"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/maxaeo/n8n-nodes-maxaeo.git"
+  },
+  "bugs": {
+    "url": "https://github.com/maxaeo/n8n-nodes-maxaeo/issues"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "build:watch": "tsc --watch",
+    "dev": "n8n-node dev",
+    "lint": "n8n-node lint",
+    "lint:fix": "n8n-node lint --fix",
+    "test": "n8n-node build && node --test test/*.test.js",
+    "release": "n8n-node release",
+    "prepublishOnly": "n8n-node prerelease"
+  },
+  "files": [
+    "dist",
+    "!dist/tsconfig.tsbuildinfo"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/MaxAeoApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/MaxAeo/MaxAeo.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "^1.5.5",
+    "eslint": "9.39.4",
+    "prettier": "3.8.3",
+    "release-it": "21.2.0",
+    "typescript": "5.9.3"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
 }

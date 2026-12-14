@@ -1,0 +1,82 @@
+{
+	"name": "Weekly AI visibility check (MaxAEO)",
+	"nodes": [
+		{
+			"parameters": {
+				"rule": {
+					"interval": [
+						{
+							"field": "weeks",
+							"triggerAtDay": [1],
+							"triggerAtHour": 9
+						}
+					]
+				}
+			},
+			"name": "Every Monday 9:00",
+			"type": "n8n-nodes-base.scheduleTrigger",
+			"typeVersion": 1.2,
+			"position": [0, 0],
+			"id": "0b7c1d8e-1f6a-4c1e-9a51-6f0f6a1f0001"
+		},
+		{
+			"parameters": {
+				"jsCode": "// One item per question x platform. Edit these lists.\nconst questions = [\n  'best CRM for a 10-person startup',\n  'HubSpot alternatives for small teams',\n];\nconst platforms = ['chatgpt', 'perplexity', 'google-ai-mode'];\nreturn questions.flatMap((question) => platforms.map((platform) => ({ json: { question, platform } })));"
+			},
+			"name": "Questions",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"position": [220, 0],
+			"id": "0b7c1d8e-1f6a-4c1e-9a51-6f0f6a1f0002"
+		},
+		{
+			"parameters": {
+				"operation": "checkBrandMentions",
+				"platform": "={{ $json.platform }}",
+				"question": "={{ $json.question }}",
+				"brands": "YourBrand, HubSpot, Salesforce, Pipedrive",
+				"outputFormat": "perQuestion",
+				"options": {
+					"maxWaitMinutes": 15
+				}
+			},
+			"name": "MaxAEO",
+			"type": "n8n-nodes-maxaeo.maxAeo",
+			"typeVersion": 1,
+			"position": [440, 0],
+			"id": "0b7c1d8e-1f6a-4c1e-9a51-6f0f6a1f0003",
+			"onError": "continueRegularOutput"
+		},
+		{
+			"parameters": {
+				"select": "channel",
+				"channelId": {
+					"__rl": true,
+					"value": "#ai-visibility",
+					"mode": "name"
+				},
+				"text": "={{ $json.error ? 'MaxAEO: ' + $json.error : '*' + $json.platform + '* · ' + $json.question + '\\nMentioned: ' + ($json.brands_mentioned.join(', ') || 'none of the brands') + '\\nTop cited pages: ' + $json.citations.slice(0, 3).map(c => c.url).join(' ') }}",
+				"otherOptions": {}
+			},
+			"name": "Post to Slack",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.2,
+			"position": [660, 0],
+			"id": "0b7c1d8e-1f6a-4c1e-9a51-6f0f6a1f0004"
+		}
+	],
+	"connections": {
+		"Every Monday 9:00": {
+			"main": [[{ "node": "Questions", "type": "main", "index": 0 }]]
+		},
+		"Questions": {
+			"main": [[{ "node": "MaxAEO", "type": "main", "index": 0 }]]
+		},
+		"MaxAEO": {
+			"main": [[{ "node": "Post to Slack", "type": "main", "index": 0 }]]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

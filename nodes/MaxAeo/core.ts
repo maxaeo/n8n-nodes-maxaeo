@@ -75,6 +75,21 @@ export function englishMessage(msg: unknown): string {
 	return text;
 }
 
+const FAILURE_TEXT: Record<string, string> = {
+	crawl_failed: "The platform didn't return a usable answer. Run it again, or try another platform.",
+	credential_invalid: 'The API key was disabled, deleted or expired before the task ran.',
+	crawler_rejected: 'This platform is not supported any more.',
+	crawler_invalid_request: 'The request was rejected. Check the question and the country.',
+	crawl_canceled: 'The task was canceled.',
+};
+
+/** Why a task failed, in English: the API may word error_message in Chinese. */
+export function failureMessage(code: unknown, msg: unknown): string {
+	const text = englishMessage(msg);
+	if (text && !/[\u4e00-\u9fff]/.test(text)) return text;
+	return FAILURE_TEXT[String(code ?? '')] ?? 'The task failed. Try again later.';
+}
+
 function parseJson(text: string): unknown {
 	try {
 		return JSON.parse(text) as unknown;
@@ -331,7 +346,7 @@ export function taskOutput(task: Json, citedOnly = true): Json {
 	};
 	if (status === 'failed' || status === 'canceled') {
 		out.error_code = String(task.error_code ?? '');
-		out.error_message = englishMessage(task.error_message);
+		out.error_message = failureMessage(task.error_code, task.error_message);
 	}
 	return out;
 }

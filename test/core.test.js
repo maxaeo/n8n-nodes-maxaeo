@@ -231,6 +231,8 @@ test('taskOutput flattens a task and keeps the English error text', () => {
 		error_message: JSON.stringify({ zh: 'zh-text', en: 'Crawl failed' }),
 	});
 	assert.equal(failed.error_message, 'Crawl failed');
+	assert.match(core.failureMessage('crawl_failed', '平台抓取失败'), /^The platform didn't return/);
+	assert.equal(core.failureMessage('something_new', '失败'), 'The task failed. Try again later.');
 	assert.equal(failed.answer, '');
 	assert.equal(failed.credits, 0);
 });
